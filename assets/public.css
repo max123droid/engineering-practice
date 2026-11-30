@@ -1,0 +1,8 @@
+.public-view[hidden]{display:none}
+.quiz-status{margin:.8rem 0 0;color:var(--ink);font-weight:650}
+.quiz-status:empty{display:none}
+fieldset[data-result="correct"]{border-color:#468967}
+fieldset[data-result="review"]{border-color:#ad731d}
+#overview .stats strong span{color:var(--ink)}
+@media(max-width:470px){#overview .stats .card>strong{grid-column:2}}
+
