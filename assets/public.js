@@ -19,7 +19,8 @@
   function renderPage(focusPage) {
     const requested = hashId();
     if (requested === "main") return;
-    const selected = byId.get(requested) || byId.get("overview");
+    const section = requested && !byId.has(requested) ? document.getElementById(requested) : null;
+    const selected = byId.get(requested) || section?.closest(".public-view") || byId.get("overview");
     for (const view of views) view.hidden = view !== selected;
     for (const link of document.querySelectorAll(".sidebar .navlink")) {
       const active = link.getAttribute("href") === "#" + selected.id;
@@ -35,11 +36,12 @@
       }
       selected.dataset.math = "ready";
     }
-    if (focusPage) {
-      const heading = selected.querySelector("h1");
+    if (focusPage || section) {
+      const heading = section?.querySelector("h2") || selected.querySelector("h1");
       heading.tabIndex = -1;
       heading.focus({preventScroll:true});
-      window.scrollTo({top:0});
+      if (section) section.scrollIntoView();
+      else window.scrollTo({top:0});
     }
   }
   function refreshProgress() {
